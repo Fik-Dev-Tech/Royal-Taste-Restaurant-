@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Taste Restaurant | Fine Dining Excellence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root {
+  --black:       #080808;
+  --charcoal:    #151515;
+  --charcoal2:   #1E1E1E;
+  --gold:        #C9A84C;
+  --gold-light:  #E2C880;
+  --gold-dark:   #8B6914;
+  --cream:       #F5F0E8;
+  --cream-dim:   #CFC8B8;
+  --white:       #FFFFFF;
+  --glass:       rgba(200,168,76,0.08);
+  --glass-border:rgba(200,168,76,0.25);
+
+  --ff-display: 'Playfair Display', Georgia, serif;
+  --ff-sub:     'Cormorant Garamond', Georgia, serif;
+  --ff-body:    'Inter', system-ui, sans-serif;
+
+  --nav-h: 80px;
+  --section-pad: clamp(4rem, 8vw, 9rem);
+  --container:   min(1280px, 92vw);
+  --radius:      4px;
+  --transition:  0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: var(--ff-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { display: block; width: 100%; object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }
+ul { list-style: none; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--charcoal); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+/* ─── UTILITIES ─── */
+.container { width: var(--container); margin-inline: auto; }
+.section-pad { padding-block: var(--section-pad); }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--ff-body);
+  font-size: clamp(0.65rem, 1.2vw, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eyebrow::before, .eyebrow::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.display-title {
+  font-family: var(--ff-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--cream);
+}
+.display-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.sub-title {
+  font-family: var(--ff-sub);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 300;
+  color: var(--cream-dim);
+  line-height: 1.8;
+}
+
+.gold-line {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+  margin-block: 1.5rem;
+}
+
+/* ─── BUTTONS ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2.2rem;
+  font-family: var(--ff-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.08);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn:hover::after { opacity: 1; }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+  background-size: 200% auto;
+  color: var(--black);
+}
+.btn-gold:hover { background-position: right center; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.35); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+.btn-outline:hover { background: var(--gold); color: var(--black); transform: translateY(-2px); }
+
+/* ─── NAV ─── */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  transition: background 0.5s, backdrop-filter 0.5s, box-shadow 0.5s;
+}
+#navbar.scrolled {
+  background: rgba(8,8,8,0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 var(--glass-border);
+}
+.nav-inner {
+  width: var(--container);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.nav-logo-main {
+  font-family: var(--ff-display);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+.nav-logo-sub {
+  font-family: var(--ff-sub);
+  font-size: clamp(0.6rem, 1vw, 0.7rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 2.5vw, 2.2rem);
+}
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0; right: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-links .btn { padding: 0.55rem 1.3rem; font-size: 0.68rem; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--gold);
+  transition: var(--transition);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed;
+  top: var(--nav-h); left: 0; right: 0;
+  background: rgba(8,8,8,0.97);
+  backdrop-filter: blur(20px);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  z-index: 999;
+  border-top: 1px solid var(--glass-border);
+  transform: translateY(-110%);
+  transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.mobile-menu.open { transform: translateY(0); }
+.mobile-menu a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  padding-block: 0.5rem;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+
+/* ─── HERO ─── */
+#hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&auto=format&fit=crop&q=85');
+  background-size: cover;
+  background-position: center 30%;
+  transform: scale(1.08);
+  transition: transform 8s ease-out;
+}
+.hero-bg.loaded { transform: scale(1); }
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(8,8,8,0.85) 0%,
+    rgba(8,8,8,0.55) 50%,
+    rgba(20,12,0,0.75) 100%
+  );
+}
+.hero-gold-line {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.5s 0.3s ease-out;
+}
+.hero-gold-line.animate { transform: scaleX(1); }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: var(--container);
+  margin-inline: auto;
+  padding-top: var(--nav-h);
+}
+.hero-eyebrow { opacity: 0; transform: translateY(20px); transition: opacity 0.8s 0.4s, transform 0.8s 0.4s; }
+.hero-eyebrow.animate { opacity: 1; transform: translateY(0); }
+
+.hero-h1 {
+  font-family: var(--ff-display);
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--white);
+  margin-block: 1.2rem 0.8rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s 0.65s, transform 0.9s 0.65s;
+}
+.hero-h1.animate { opacity: 1; transform: translateY(0); }
+.hero-h1 .italic { font-style: italic; color: var(--gold-light); }
+
+.hero-desc {
+  font-family: var(--ff-sub);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 300;
+  color: var(--cream-dim);
+  max-width: 560px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s 0.9s, transform 0.8s 0.9s;
+}
+.hero-desc.animate { opacity: 1; transform: translateY(0); }
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s 1.1s, transform 0.8s 1.1s;
+}
+.hero-cta.animate { opacity: 1; transform: translateY(0); }
+
+.hero-badges {
+  position: absolute;
+  bottom: clamp(2rem, 5vh, 4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.8s 1.4s;
+}
+.hero-badges.animate { opacity: 1; }
+.badge {
+  text-align: center;
+  border-left: 1px solid var(--glass-border);
+  padding-left: clamp(1rem, 2vw, 2rem);
+}
+.badge:first-child { border-left: none; padding-left: 0; }
+.badge-num {
+  font-family: var(--ff-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+.badge-lbl {
+  font-size: clamp(0.6rem, 1vw, 0.7rem);
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  margin-top: 0.3rem;
+}
+
+/* scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: clamp(2rem, 4vh, 3.5rem);
+  right: clamp(1.5rem, 4vw, 4rem);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.8s 1.6s;
+}
+.scroll-hint.animate { opacity: 1; }
+.scroll-hint span {
+  writing-mode: vertical-rl;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.scroll-arrow {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+  50% { opacity: 0.4; transform: scaleY(0.5); transform-origin: top; }
+}
+
+/* ─── ABOUT ─── */
+#about { background: var(--charcoal); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: center;
+}
+.about-images {
+  position: relative;
+  height: clamp(400px, 55vw, 580px);
+}
+.about-img-main {
+  position: absolute;
+  top: 0; left: 0;
+  width: 75%;
+  height: 80%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+}
+.about-img-main img { height: 100%; }
+.about-img-accent {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 55%;
+  height: 55%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 3px solid var(--charcoal);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.about-img-accent img { height: 100%; }
+.about-gold-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(80px, 10vw, 110px);
+  height: clamp(80px, 10vw, 110px);
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 0 0 6px var(--charcoal), 0 0 0 7px var(--gold-dark);
+}
+.about-gold-badge span:first-child {
+  font-family: var(--ff-display);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 900;
+  color: var(--black);
+  line-height: 1;
+}
+.about-gold-badge span:last-child {
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-align: center;
+  line-height: 1.3;
+}
+.about-text .eyebrow { margin-bottom: 1.2rem; }
+.about-text .display-title { margin-bottom: 0.8rem; }
+.about-text p { color: var(--cream-dim); margin-bottom: 1.5rem; font-size: 0.95rem; }
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.feat-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+.feat-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+.feat-text strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+  margin-bottom: 0.2rem;
+}
+.feat-text span { font-size: 0.75rem; color: var(--cream-dim); }
+
+/* ─── SIGNATURE DISHES ─── */
+#signature { background: var(--black); }
+.sig-header { text-align: center; margin-bottom: clamp(3rem, 5vw, 5rem); }
+.sig-header .eyebrow { justify-content: center; }
+.sig-header .gold-line { margin-inline: auto; }
+
+.sig-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+.sig-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  cursor: pointer;
+  group: true;
+}
+.sig-card-img {
+  height: clamp(280px, 35vw, 440px);
+  overflow: hidden;
+}
+.sig-card-img img {
+  height: 100%;
+  transition: transform 0.8s ease;
+}
+.sig-card:hover .sig-card-img img { transform: scale(1.08); }
+.sig-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.2) 55%, transparent 100%);
+  transition: background 0.4s;
+}
+.sig-card:hover .sig-card-overlay { background: linear-gradient(to top, rgba(8,8,8,0.96) 0%, rgba(8,8,8,0.4) 60%, transparent 100%); }
+.sig-card-body {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: clamp(1.2rem, 2.5vw, 2rem);
+}
+.sig-card-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.sig-card-name {
+  font-family: var(--ff-display);
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+.sig-card-desc {
+  font-size: 0.8rem;
+  color: var(--cream-dim);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s, transform 0.4s;
+  line-height: 1.6;
+}
+.sig-card:hover .sig-card-desc { opacity: 1; transform: translateY(0); }
+.sig-card-price {
+  font-family: var(--ff-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-top: 0.8rem;
+}
+
+/* ─── CHEF SPECIALS ─── */
+#chef { background: var(--charcoal); }
+.chef-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(3rem, 6vw, 7rem);
+  align-items: center;
+}
+.chef-visual {
+  position: relative;
+}
+.chef-main-img {
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: clamp(400px, 55vw, 620px);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+}
+.chef-main-img img { height: 100%; }
+.chef-strip {
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+}
+.chef-card-float {
+  position: absolute;
+  bottom: clamp(1.5rem, 3vw, 2.5rem);
+  right: clamp(-1rem, -2vw, -2rem);
+  background: rgba(21,21,21,0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  min-width: clamp(180px, 22vw, 240px);
+}
+.chef-card-float .name {
+  font-family: var(--ff-display);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-weight: 700;
+  color: var(--cream);
+}
+.chef-card-float .title {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 0.2rem;
+}
+.chef-card-float .stars { color: var(--gold); margin-top: 0.6rem; font-size: 0.8rem; }
+
+.chef-content .eyebrow { margin-bottom: 1rem; }
+.chef-content .display-title { margin-bottom: 0.8rem; }
+.chef-content p { color: var(--cream-dim); margin-bottom: 1.5rem; font-size: 0.95rem; }
+.chef-specials-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+.special-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  transition: background 0.3s, border-color 0.3s;
+  cursor: pointer;
+}
+.special-row:hover { background: rgba(201,168,76,0.14); border-color: var(--gold); }
+.special-icon { font-size: 1.5rem; width: 44px; text-align: center; flex-shrink: 0; }
+.special-info { flex: 1; }
+.special-info strong {
+  display: block;
+  font-family: var(--ff-display);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-weight: 600;
+  color: var(--cream);
+}
+.special-info span { font-size: 0.78rem; color: var(--cream-dim); }
+.special-price {
+  font-family: var(--ff-display);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ─── MENU ─── */
+#menu { background: var(--black); }
+.menu-header { text-align: center; margin-bottom: clamp(3rem, 5vw, 5rem); }
+.menu-header .eyebrow { justify-content: center; }
+.menu-header .gold-line { margin-inline: auto; }
+
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: clamp(2.5rem, 4vw, 4rem);
+}
+.menu-tab {
+  padding: 0.55rem 1.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: var(--cream-dim);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: var(--transition);
+}
+.menu-tab.active, .menu-tab:hover {
+  background: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
+}
+
+.menu-panel { display: none; }
+.menu-panel.active { display: block; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(260px, 40%, 360px), 1fr));
+  gap: clamp(1rem, 2vw, 1.8rem);
+}
+.menu-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1.2rem;
+  background: var(--charcoal);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: var(--radius);
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+.menu-item:hover {
+  border-color: var(--glass-border);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+.menu-item-img {
+  width: clamp(60px, 8vw, 80px);
+  height: clamp(60px, 8vw, 80px);
+  border-radius: var(--radius);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.menu-item-img img { height: 100%; }
+.menu-item-body { flex: 1; min-width: 0; }
+.menu-item-name {
+  font-family: var(--ff-display);
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.3rem;
+}
+.menu-item-desc { font-size: 0.75rem; color: var(--cream-dim); line-height: 1.5; }
+.menu-item-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.6rem; }
+.menu-price {
+  font-family: var(--ff-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.menu-badge {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* ─── WHY CHOOSE US ─── */
+#why { background: var(--charcoal2); }
+.why-inner { text-align: center; max-width: 700px; margin-inline: auto; margin-bottom: clamp(3rem, 5vw, 5rem); }
+.why-inner .eyebrow { justify-content: center; }
+.why-inner .gold-line { margin-inline: auto; }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+.why-card {
+  background: var(--charcoal);
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  text-align: center;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.why-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.why-card:hover { border-color: var(--gold-dark); transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.why-card:hover::before { opacity: 1; }
+.why-icon {
+  font-size: 2rem;
+  margin-bottom: 1.2rem;
+  display: block;
+}
+.why-title {
+  font-family: var(--ff-display);
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.8rem;
+}
+.why-desc { font-size: 0.82rem; color: var(--cream-dim); line-height: 1.7; }
+
+/* ─── GALLERY ─── */
+#gallery { background: var(--black); }
+.gallery-header { text-align: center; margin-bottom: clamp(2.5rem, 4vw, 4rem); }
+.gallery-header .eyebrow { justify-content: center; }
+.gallery-header .gold-line { margin-inline: auto; }
+
+.gallery-masonry {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto;
+  gap: clamp(0.5rem, 1vw, 1rem);
+}
+.g-item {
+  overflow: hidden;
+  border-radius: var(--radius);
+  cursor: pointer;
+  position: relative;
+}
+.g-item img { transition: transform 0.7s ease; }
+.g-item:hover img { transform: scale(1.07); }
+.g-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(201,168,76,0);
+  transition: background 0.4s;
+}
+.g-item:hover::after { background: rgba(201,168,76,0.08); }
+
+.g-item:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; }
+.g-item:nth-child(1) img { height: clamp(260px, 35vw, 400px); }
+.g-item:nth-child(2) img { height: clamp(125px, 17vw, 195px); }
+.g-item:nth-child(3) img { height: clamp(125px, 17vw, 195px); }
+.g-item:nth-child(4) { grid-column: 3 / 5; }
+.g-item:nth-child(4) img { height: clamp(130px, 17vw, 195px); }
+.g-item:nth-child(5) img { height: clamp(130px, 17vw, 195px); }
+.g-item:nth-child(6) img { height: clamp(130px, 17vw, 195px); }
+
+/* ─── TESTIMONIALS ─── */
+#testimonials { background: var(--charcoal); }
+.test-header { text-align: center; margin-bottom: clamp(3rem, 5vw, 5rem); }
+.test-header .eyebrow { justify-content: center; }
+.test-header .gold-line { margin-inline: auto; }
+
+.test-track-wrap { overflow: hidden; }
+.test-track {
+  display: flex;
+  gap: clamp(1.2rem, 2vw, 2rem);
+  transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.test-card {
+  flex: 0 0 calc((100% - clamp(1.2rem, 2vw, 2rem) * 2) / 3);
+  background: var(--charcoal2);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  position: relative;
+}
+.test-quote-mark {
+  font-family: var(--ff-display);
+  font-size: 5rem;
+  line-height: 0.7;
+  color: var(--gold);
+  opacity: 0.2;
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+}
+.test-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+.test-text {
+  font-family: var(--ff-sub);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream-dim);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+.test-author { display: flex; align-items: center; gap: 0.8rem; }
+.test-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--gold-dark);
+  flex-shrink: 0;
+}
+.test-avatar img { height: 100%; }
+.test-name {
+  font-family: var(--ff-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+.test-meta { font-size: 0.7rem; color: var(--gold); letter-spacing: 0.1em; }
+
+.test-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.test-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--gold);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.test-btn:hover { background: var(--gold); color: var(--black); }
+.test-dots { display: flex; gap: 0.5rem; }
+.test-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--glass-border);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.test-dot.active { background: var(--gold); transform: scale(1.3); }
+
+/* ─── RESERVATION ─── */
+#reservation {
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+#reservation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1400&auto=format&fit=crop&q=70');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+}
+.res-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(3rem, 6vw, 7rem);
+  align-items: center;
+}
+.res-content .eyebrow { margin-bottom: 1rem; }
+.res-content .display-title { margin-bottom: 1rem; }
+.res-content p { color: var(--cream-dim); margin-bottom: 2rem; }
+.res-info { display: flex; flex-direction: column; gap: 1.2rem; }
+.res-info-row { display: flex; align-items: flex-start; gap: 1rem; }
+.res-info-icon { font-size: 1.2rem; color: var(--gold); flex-shrink: 0; margin-top: 0.1rem; }
+.res-info-text strong { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream); }
+.res-info-text span { font-size: 0.82rem; color: var(--cream-dim); }
+
+.res-form {
+  background: rgba(21,21,21,0.85);
+  backdrop-filter: blur(30px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: clamp(2rem, 4vw, 3.5rem);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  color: var(--cream);
+  font-size: 0.88rem;
+  transition: border-color 0.3s;
+  width: 100%;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(207,200,184,0.4); }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+  color: var(--cream);
+}
+.form-group select option { background: var(--charcoal); color: var(--cream); }
+.form-group textarea { resize: vertical; min-height: 90px; }
+.form-submit { width: 100%; margin-top: 1.5rem; justify-content: center; }
+.form-note { font-size: 0.7rem; color: var(--cream-dim); text-align: center; margin-top: 1rem; opacity: 0.7; }
+
+/* ─── CONTACT ─── */
+#contact { background: var(--charcoal); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+.contact-card {
+  text-align: center;
+  padding: clamp(2rem, 4vw, 3rem);
+  background: var(--charcoal2);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: var(--radius);
+  transition: border-color 0.3s, transform 0.3s;
+}
+.contact-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+.contact-icon { font-size: 2.2rem; margin-bottom: 1.2rem; }
+.contact-title {
+  font-family: var(--ff-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.05em;
+}
+.contact-info { font-size: 0.85rem; color: var(--cream-dim); line-height: 2; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(201,168,76,0.15);
+  padding-block: clamp(3rem, 6vw, 6rem) 2rem;
+}
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  margin-bottom: clamp(2.5rem, 4vw, 4rem);
+}
+.footer-brand .nav-logo-main { font-size: 1.8rem; display: block; margin-bottom: 0.3rem; }
+.footer-brand .nav-logo-sub { display: block; margin-bottom: 1.2rem; }
+.footer-brand p { font-size: 0.82rem; color: var(--cream-dim); line-height: 1.8; max-width: 260px; }
+.footer-social { display: flex; gap: 0.7rem; margin-top: 1.5rem; }
+.social-btn {
+  width: 36px; height: 36px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--cream-dim);
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+  text-decoration: none;
+}
+.social-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--black); }
+
+.footer-col h4 {
+  font-family: var(--ff-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+.footer-col ul li { margin-bottom: 0.7rem; }
+.footer-col ul li a {
+  font-size: 0.82rem;
+  color: var(--cream-dim);
+  transition: color 0.3s;
+}
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-col .hours-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--cream-dim);
+  margin-bottom: 0.5rem;
+}
+.footer-col .hours-row strong { color: var(--cream); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-bottom p { font-size: 0.75rem; color: var(--cream-dim); }
+.footer-bottom .gold-dot { color: var(--gold); margin-inline: 0.4rem; }
+
+/* ─── REVEAL ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--charcoal2);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  color: var(--cream);
+  font-size: 0.85rem;
+  z-index: 9999;
+  transform: translateY(120%);
+  transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  max-width: 320px;
+}
+.toast.show { transform: translateY(0); }
+.toast strong { color: var(--gold); display: block; margin-bottom: 0.2rem; }
+
+/* ─── LIGHTBOX ─── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.lightbox.open { opacity: 1; pointer-events: all; }
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+}
+.lb-close {
+  position: absolute;
+  top: 1.5rem; right: 1.5rem;
+  font-size: 2rem;
+  color: var(--gold);
+  cursor: pointer;
+  background: none;
+  border: none;
+  line-height: 1;
+  transition: color 0.3s;
+}
+.lb-close:hover { color: var(--white); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .sig-grid { grid-template-columns: repeat(2, 1fr); }
+  .sig-card:nth-child(3) { display: none; }
+  .gallery-masonry { grid-template-columns: repeat(3, 1fr); }
+  .g-item:nth-child(6) { display: none; }
+  .footer-main { grid-template-columns: 1fr 1fr; }
+  .chef-layout { grid-template-columns: 1fr; }
+  .chef-visual { max-width: 500px; margin-inline: auto; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-images { max-width: 480px; margin-inline: auto; height: clamp(340px, 50vw, 460px); }
+  .res-inner { grid-template-columns: 1fr; }
+  .res-content { max-width: 560px; }
+  .contact-grid { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+  .test-card { flex: 0 0 calc((100% - clamp(1.2rem, 2vw, 2rem)) / 2); }
+}
+
+@media (max-width: 768px) {
+  :root { --nav-h: 68px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .sig-grid { grid-template-columns: 1fr; }
+  .sig-card:nth-child(3) { display: block; }
+  .gallery-masonry { grid-template-columns: repeat(2, 1fr); }
+  .g-item:nth-child(1) { grid-column: 1 / -1; grid-row: auto; }
+  .g-item:nth-child(4) { grid-column: auto; }
+  .g-item:nth-child(6) { display: block; }
+  .g-item img { height: clamp(120px, 25vw, 200px) !important; }
+  .g-item:nth-child(1) img { height: clamp(180px, 40vw, 280px) !important; }
+  .footer-main { grid-template-columns: 1fr; }
+  .hero-badges { gap: 1.5rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: 1; }
+  .about-features { grid-template-columns: 1fr; }
+  .test-card { flex: 0 0 100%; }
+}
+
+@media (max-width: 480px) {
+  .hero-badges { position: static; transform: none; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3rem; }
+  .badge { border-left: none; padding-left: 0; border-top: 1px solid var(--glass-border); padding-top: 1rem; }
+  .badge:first-child { border-top: none; padding-top: 0; }
+  .chef-card-float { position: static; margin-top: 1.5rem; min-width: auto; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .why-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <span class="nav-logo-main">Royal Taste</span>
+      <span class="nav-logo-sub">Fine Dining · Kampala</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#signature">Dishes</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#reservation" class="btn btn-gold">Reserve a Table</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#signature" class="mobile-link">Signature Dishes</a>
+  <a href="#chef" class="mobile-link">Chef's Specials</a>
+  <a href="#menu" class="mobile-link">Full Menu</a>
+  <a href="#gallery" class="mobile-link">Gallery</a>
+  <a href="#testimonials" class="mobile-link">Reviews</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="#reservation" class="mobile-link btn btn-gold" style="text-align:center;justify-content:center;">Reserve a Table</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-gold-line" id="heroLine"></div>
+
+  <div class="hero-content">
+    <div class="eyebrow hero-eyebrow" id="heroEyebrow">Est. 2010 · Kampala, Uganda</div>
+    <h1 class="hero-h1" id="heroH1">
+      Where Every <span class="italic">Flavour</span><br>Tells a Story
+    </h1>
+    <p class="hero-desc" id="heroDesc">
+      Elevated fine dining crafted from the finest ingredients, served in an atmosphere of understated luxury. An experience reserved for those who appreciate the art of the table.
+    </p>
+    <div class="hero-cta" id="heroCta">
+      <a href="#reservation" class="btn btn-gold">Reserve Your Table</a>
+      <a href="#menu" class="btn btn-outline">Explore Menu</a>
+    </div>
+  </div>
+
+  <div class="hero-badges" id="heroBadges">
+    <div class="badge">
+      <div class="badge-num">14+</div>
+      <div class="badge-lbl">Years of Excellence</div>
+    </div>
+    <div class="badge">
+      <div class="badge-num">200+</div>
+      <div class="badge-lbl">Dishes Curated</div>
+    </div>
+    <div class="badge">
+      <div class="badge-num">12K+</div>
+      <div class="badge-lbl">Happy Guests</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" id="scrollHint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images reveal-left">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&auto=format&fit=crop&q=80" alt="Restaurant interior" loading="lazy">
+        </div>
+        <div class="about-img-accent">
+          <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600&auto=format&fit=crop&q=80" alt="Fine dining dish" loading="lazy">
+        </div>
+        <div class="about-gold-badge">
+          <span>#1</span>
+          <span>Rated in<br>Kampala</span>
+        </div>
+      </div>
+
+      <div class="about-text reveal-right">
+        <div class="eyebrow">Our Story</div>
+        <h2 class="display-title">A Legacy of <em>Culinary Art</em></h2>
+        <div class="gold-line"></div>
+        <p>Founded in 2010 by Chef Emmanuel Ochieng, Royal Taste was born from a singular vision: to create a dining destination in Kampala that rivals the finest tables in the world — rooted in East African warmth but executed with global precision.</p>
+        <p>Every dish we serve is a conversation between heritage and innovation. We source seasonal ingredients from local farms, pair them with imported delicacies, and craft plates that honour both tradition and the avant-garde.</p>
+        <div class="about-features">
+          <div class="feat-item">
+            <div class="feat-icon">🌿</div>
+            <div class="feat-text">
+              <strong>Farm-to-Table</strong>
+              <span>Locally sourced, seasonal produce</span>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">🏆</div>
+            <div class="feat-text">
+              <strong>Award-Winning</strong>
+              <span>Uganda Hospitality Awards 2023</span>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">👨‍🍳</div>
+            <div class="feat-text">
+              <strong>Master Chefs</strong>
+              <span>Trained across 3 continents</span>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">🍷</div>
+            <div class="feat-text">
+              <strong>Curated Cellar</strong>
+              <span>300+ premium selections</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:2.5rem;">
+          <a href="#reservation" class="btn btn-gold">Book an Experience</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SIGNATURE DISHES ─── -->
+<section id="signature" class="section-pad">
+  <div class="container">
+    <div class="sig-header reveal">
+      <div class="eyebrow">Chef's Showcase</div>
+      <h2 class="display-title" style="margin-top:1rem;">Our <em>Signature</em> Dishes</h2>
+      <div class="gold-line"></div>
+      <p class="sub-title" style="max-width:520px;margin-inline:auto;">Plates that have become the defining expression of Royal Taste — ordered by guests who return time and again.</p>
+    </div>
+
+    <div class="sig-grid">
+      <div class="sig-card reveal">
+        <div class="sig-card-img">
+          <img src="https://images.unsplash.com/photo-1546833998-877b37c2e5c6?w=800&auto=format&fit=crop&q=80" alt="Royal Signature Steak" loading="lazy">
+        </div>
+        <div class="sig-card-overlay"></div>
+        <div class="sig-card-body">
+          <div class="sig-card-label">★ Signature</div>
+          <div class="sig-card-name">Royal Signature Steak</div>
+          <div class="sig-card-desc">28-day dry-aged prime beef, truffle butter, bone marrow jus, seasonal roasted vegetables & pommes fondant.</div>
+          <div class="sig-card-price">UGX 185,000</div>
+        </div>
+      </div>
+
+      <div class="sig-card reveal">
+        <div class="sig-card-img">
+          <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=800&auto=format&fit=crop&q=80" alt="Lobster Deluxe" loading="lazy">
+        </div>
+        <div class="sig-card-overlay"></div>
+        <div class="sig-card-body">
+          <div class="sig-card-label">★ Premium</div>
+          <div class="sig-card-name">Lobster Deluxe</div>
+          <div class="sig-card-desc">Whole grilled lobster, saffron bisque, drawn butter, tarragon oil and micro herbs. A true celebration dish.</div>
+          <div class="sig-card-price">UGX 245,000</div>
+        </div>
+      </div>
+
+      <div class="sig-card reveal">
+        <div class="sig-card-img">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&auto=format&fit=crop&q=80" alt="Chef's Gold Platter" loading="lazy">
+        </div>
+        <div class="sig-card-overlay"></div>
+        <div class="sig-card-body">
+          <div class="sig-card-label">★ Gold Tier</div>
+          <div class="sig-card-name">Chef's Gold Platter</div>
+          <div class="sig-card-desc">A curated tasting of four signature preparations — the ultimate expression of Royal Taste's culinary philosophy.</div>
+          <div class="sig-card-price">UGX 320,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CHEF SPECIALS ─── -->
+<section id="chef" class="section-pad">
+  <div class="container">
+    <div class="chef-layout">
+      <div class="chef-visual reveal-left">
+        <div class="chef-main-img">
+          <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=800&auto=format&fit=crop&q=80" alt="Executive Chef" loading="lazy">
+        </div>
+        <div class="chef-strip"></div>
+        <div class="chef-card-float">
+          <div class="name">Chef Emmanuel Ochieng</div>
+          <div class="title">Executive Chef & Founder</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="chef-content reveal-right">
+        <div class="eyebrow">From the Kitchen</div>
+        <h2 class="display-title">Chef's <em>Special</em> Selections</h2>
+        <div class="gold-line"></div>
+        <p>Trained at Le Cordon Bleu Paris and Le Bernardin New York, Chef Emmanuel brings world-class technique to East African flavour profiles. These are his personally crafted specials — available only at Royal Taste.</p>
+
+        <div class="chef-specials-list">
+          <div class="special-row">
+            <div class="special-icon">🥩</div>
+            <div class="special-info">
+              <strong>Lamb Chops Provençal</strong>
+              <span>Frenched lamb rack, herb crust, ratatouille, rosemary jus</span>
+            </div>
+            <div class="special-price">UGX 168,000</div>
+          </div>
+          <div class="special-row">
+            <div class="special-icon">🦐</div>
+            <div class="special-info">
+              <strong>Garlic Butter Prawns</strong>
+              <span>Tiger prawns, chilli-garlic butter, crusty artisan bread</span>
+            </div>
+            <div class="special-price">UGX 95,000</div>
+          </div>
+          <div class="special-row">
+            <div class="special-icon">🐟</div>
+            <div class="special-info">
+              <strong>Seafood Platter Royal</strong>
+              <span>Lobster tail, prawns, calamari, mussels, lemon-herb butter</span>
+            </div>
+            <div class="special-price">UGX 220,000</div>
+          </div>
+          <div class="special-row">
+            <div class="special-icon">🍫</div>
+            <div class="special-info">
+              <strong>Chocolate Lava Cake</strong>
+              <span>Valrhona chocolate, vanilla bean ice cream, gold dust</span>
+            </div>
+            <div class="special-price">UGX 48,000</div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;">
+          <a href="#menu" class="btn btn-outline">View Full Menu</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FULL MENU ─── -->
+<section id="menu" class="section-pad">
+  <div class="container">
+    <div class="menu-header reveal">
+      <div class="eyebrow">Our Menu</div>
+      <h2 class="display-title" style="margin-top:1rem;">A World of <em>Fine Flavours</em></h2>
+      <div class="gold-line"></div>
+      <p class="sub-title" style="max-width:500px;margin-inline:auto;">Every item prepared to order using the finest seasonal ingredients.</p>
+    </div>
+
+    <div class="menu-tabs" id="menuTabs">
+      <button class="menu-tab active" data-tab="starters">Starters</button>
+      <button class="menu-tab" data-tab="mains">Main Courses</button>
+      <button class="menu-tab" data-tab="specials">Premium Specials</button>
+      <button class="menu-tab" data-tab="desserts">Desserts</button>
+      <button class="menu-tab" data-tab="drinks">Drinks</button>
+    </div>
+
+    <!-- STARTERS -->
+    <div class="menu-panel active" id="tab-starters">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=200&auto=format&fit=crop&q=80" alt="Calamari" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Crispy Calamari</div>
+            <div class="menu-item-desc">Golden-fried squid rings, lemon-herb aioli, fresh chilli, micro rocket salad.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 38,000</span><span class="menu-badge">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=200&auto=format&fit=crop&q=80" alt="Prawns" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Garlic Butter Prawns</div>
+            <div class="menu-item-desc">Sautéed tiger prawns, white wine, fresh garlic, parsley, toasted focaccia.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 52,000</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1607116667981-ff8f3dca3228?w=200&auto=format&fit=crop&q=80" alt="Mushrooms" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Stuffed Mushrooms</div>
+            <div class="menu-item-desc">Portobello caps, spinach, ricotta, roasted garlic, parmesan gratin.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 34,000</span><span class="menu-badge">Veggie</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?w=200&auto=format&fit=crop&q=80" alt="Soup" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Lobster Bisque</div>
+            <div class="menu-item-desc">Velvety crustacean broth, cognac cream, chive oil, crusty sourdough.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 45,000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAINS -->
+    <div class="menu-panel" id="tab-mains">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1546833998-877b37c2e5c6?w=200&auto=format&fit=crop&q=80" alt="Steak" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Grilled Beef Steak</div>
+            <div class="menu-item-desc">250g premium sirloin, chimichurri, fries & seasonal greens.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 125,000</span><span class="menu-badge">Best Seller</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c3?w=200&auto=format&fit=crop&q=80" alt="Chicken" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Herb Roasted Chicken</div>
+            <div class="menu-item-desc">Free-range half chicken, lemon-thyme butter, roasted root vegetables, pan jus.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 88,000</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=200&auto=format&fit=crop&q=80" alt="Seafood" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Seafood Platter</div>
+            <div class="menu-item-desc">Mixed ocean harvest — grilled lobster, prawns, calamari, mussels, drawn butter.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 220,000</span><span class="menu-badge">Premium</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=200&auto=format&fit=crop&q=80" alt="Lamb" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Lamb Chops</div>
+            <div class="menu-item-desc">Frenched rack, herb-dijon crust, ratatouille, rosemary-red wine reduction.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 168,000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPECIALS -->
+    <div class="menu-panel" id="tab-specials">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1588347818036-5ffd1a4d6bc4?w=200&auto=format&fit=crop&q=80" alt="Royal Steak" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Royal Signature Steak</div>
+            <div class="menu-item-desc">28-day dry-aged wagyu, truffle butter, bone marrow jus, pommes fondant, seasonal veg.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 185,000</span><span class="menu-badge">Signature</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1615361200141-f45040f367be?w=200&auto=format&fit=crop&q=80" alt="Lobster" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Lobster Deluxe</div>
+            <div class="menu-item-desc">Whole grilled lobster, saffron bisque, drawn butter, tarragon oil, petite herbs.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 245,000</span><span class="menu-badge">Premium</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=200&auto=format&fit=crop&q=80" alt="Gold Platter" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Chef's Gold Platter</div>
+            <div class="menu-item-desc">Four signature preparations — a curated tasting journey through Royal Taste's finest.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 320,000</span><span class="menu-badge">Gold</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-panel" id="tab-desserts">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=200&auto=format&fit=crop&q=80" alt="Lava Cake" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Chocolate Lava Cake</div>
+            <div class="menu-item-desc">Valrhona dark chocolate, molten centre, vanilla bean ice cream, 24k gold dust.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 48,000</span><span class="menu-badge">Popular</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1567171466295-4afa63d45416?w=200&auto=format&fit=crop&q=80" alt="Cheesecake" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">New York Cheesecake</div>
+            <div class="menu-item-desc">Cream cheese, graham cracker crust, seasonal berry compote, chantilly cream.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 38,000</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=200&auto=format&fit=crop&q=80" alt="Ice Cream" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Ice Cream Selection</div>
+            <div class="menu-item-desc">Three artisan scoops — Madagascar vanilla, Belgian chocolate, or seasonal sorbet.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 28,000</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=200&auto=format&fit=crop&q=80" alt="Tiramisu" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Classic Tiramisu</div>
+            <div class="menu-item-desc">Espresso-soaked ladyfingers, mascarpone cream, Valrhona cocoa dust.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 42,000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-panel" id="tab-drinks">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=200&auto=format&fit=crop&q=80" alt="Juice" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Fresh Juices</div>
+            <div class="menu-item-desc">Pressed daily — mango, passion, watermelon, pineapple or a tropical blend.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 12,000</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=200&auto=format&fit=crop&q=80" alt="Mocktail" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Signature Mocktails</div>
+            <div class="menu-item-desc">Royal Sunrise, Mango Tango, Virgin Mojito, Hibiscus Fizz. Crafted with house syrups.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 22,000</span><span class="menu-badge">Crafted</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=200&auto=format&fit=crop&q=80" alt="Coffee" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Premium Coffee</div>
+            <div class="menu-item-desc">Single-origin Uganda robusta. Espresso, Americano, Flat White, Cappuccino, Latte.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 14,000</span></div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=200&auto=format&fit=crop&q=80" alt="Soft Drinks" loading="lazy"></div>
+          <div class="menu-item-body">
+            <div class="menu-item-name">Soft Drinks</div>
+            <div class="menu-item-desc">Coca-Cola, Sprite, Fanta, Soda Water, Still Water, Sparkling Water.</div>
+            <div class="menu-item-footer"><span class="menu-price">UGX 6,000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY CHOOSE US ─── -->
+<section id="why" class="section-pad">
+  <div class="container">
+    <div class="why-inner reveal">
+      <div class="eyebrow">The Royal Standard</div>
+      <h2 class="display-title" style="margin-top:1rem;">Why Guests <em>Choose</em> Us</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">👨‍🍳</span>
+        <div class="why-title">World-Class Chefs</div>
+        <div class="why-desc">Our brigade trained under Michelin-starred mentors across Paris, London, and New York — bringing global excellence to your plate.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🌿</span>
+        <div class="why-title">Finest Ingredients</div>
+        <div class="why-desc">We partner with certified local farms and premium importers to ensure every component meets our uncompromising quality standard.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🕯️</span>
+        <div class="why-title">Elegant Ambience</div>
+        <div class="why-desc">From the hand-laid marble floors to bespoke custom furniture — every detail in our dining room is designed to seduce the senses.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🎯</span>
+        <div class="why-title">Flawless Service</div>
+        <div class="why-desc">Our front-of-house team anticipates every need. We aim to make every visit feel effortlessly personal and completely memorable.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🏅</span>
+        <div class="why-title">Award-Winning</div>
+        <div class="why-desc">Recipient of the Uganda Hospitality Excellence Award three years running and featured in East Africa's 50 Best Restaurants list.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🎂</span>
+        <div class="why-title">Private Dining</div>
+        <div class="why-desc">Host celebrations, corporate dinners, and intimate occasions in our bespoke private rooms — tailored menus available.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section id="gallery" class="section-pad">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <div class="eyebrow">Our World</div>
+      <h2 class="display-title" style="margin-top:1rem;"><em>Inside</em> Royal Taste</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="gallery-masonry reveal">
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&auto=format&fit=crop&q=85">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&auto=format&fit=crop&q=80" alt="Restaurant" loading="lazy">
+      </div>
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&auto=format&fit=crop&q=85">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&auto=format&fit=crop&q=80" alt="Food" loading="lazy">
+      </div>
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&auto=format&fit=crop&q=85">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500&auto=format&fit=crop&q=80" alt="Interior" loading="lazy">
+      </div>
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&auto=format&fit=crop&q=85">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&auto=format&fit=crop&q=80" alt="Dish" loading="lazy">
+      </div>
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=800&auto=format&fit=crop&q=85">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500&auto=format&fit=crop&q=80" alt="Plated dish" loading="lazy">
+      </div>
+      <div class="g-item" data-src="https://images.unsplash.com/photo-1543353071-087092ec393a?w=800&auto=format&fit=crop&q=85">
+        <img src="https://images.unsplash.com/photo-1543353071-087092ec393a?w=500&auto=format&fit=crop&q=80" alt="Wine" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials" class="section-pad">
+  <div class="container">
+    <div class="test-header reveal">
+      <div class="eyebrow">Guest Reviews</div>
+      <h2 class="display-title" style="margin-top:1rem;">What Our <em>Guests</em> Say</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="test-track-wrap">
+      <div class="test-track" id="testTrack">
+        <div class="test-card">
+          <div class="test-quote-mark">"</div>
+          <div class="test-stars">★★★★★</div>
+          <div class="test-text">The Royal Signature Steak was unlike anything I've had in Kampala. The truffle butter, the bone marrow jus — every element was perfectly calibrated. I've dined at restaurants across three continents and this was genuinely world-class.</div>
+          <div class="test-author">
+            <div class="test-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="Guest" loading="lazy"></div>
+            <div>
+              <div class="test-name">David Kamau</div>
+              <div class="test-meta">Business Executive · Nairobi</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-quote-mark">"</div>
+          <div class="test-stars">★★★★★</div>
+          <div class="test-text">We celebrated our anniversary here and the experience was flawless from start to finish. The private dining room, the personalised menu, the service — every detail was attended to with such care. We'll be back every year.</div>
+          <div class="test-author">
+            <div class="test-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="Guest" loading="lazy"></div>
+            <div>
+              <div class="test-name">Amara & James Osei</div>
+              <div class="test-meta">Guests · Kampala</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-quote-mark">"</div>
+          <div class="test-stars">★★★★★</div>
+          <div class="test-text">The Lobster Deluxe and Chocolate Lava Cake were simply extraordinary. Chef Emmanuel came to greet our table personally — a genuine touch of hospitality you don't find everywhere. Royal Taste has earned a permanent place in my heart.</div>
+          <div class="test-author">
+            <div class="test-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&auto=format&fit=crop&q=80" alt="Guest" loading="lazy"></div>
+            <div>
+              <div class="test-name">Sophie Nakato</div>
+              <div class="test-meta">Food Blogger · Entebbe</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-quote-mark">"</div>
+          <div class="test-stars">★★★★★</div>
+          <div class="test-text">I host client dinners at Royal Taste regularly. The ambience communicates quality before a word is spoken. Clients are always impressed and deals get closed. It's become my secret weapon for business entertainment in the region.</div>
+          <div class="test-author">
+            <div class="test-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Guest" loading="lazy"></div>
+            <div>
+              <div class="test-name">Robert Mugisha</div>
+              <div class="test-meta">Managing Director · Kigali</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="test-controls">
+      <button class="test-btn" id="testPrev">&#8592;</button>
+      <div class="test-dots" id="testDots"></div>
+      <button class="test-btn" id="testNext">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RESERVATION ─── -->
+<section id="reservation" class="section-pad">
+  <div class="container">
+    <div class="res-inner">
+      <div class="res-content reveal-left">
+        <div class="eyebrow">Reserve Your Table</div>
+        <h2 class="display-title" style="margin-top:1rem;">An Evening <em>Awaits</em> You</h2>
+        <div class="gold-line"></div>
+        <p>Every reservation at Royal Taste is a commitment to excellence on both sides of the table. We prepare for your arrival from the moment you book. Reserve your table and let us do the rest.</p>
+        <div class="res-info">
+          <div class="res-info-row">
+            <div class="res-info-icon">📍</div>
+            <div class="res-info-text">
+              <strong>Location</strong>
+              <span>Plot 18, Acacia Avenue, Kololo Hill<br>Kampala, Uganda</span>
+            </div>
+          </div>
+          <div class="res-info-row">
+            <div class="res-info-icon">🕐</div>
+            <div class="res-info-text">
+              <strong>Opening Hours</strong>
+              <span>Tuesday – Sunday: 12:00 PM – 11:00 PM<br>Monday: Closed</span>
+            </div>
+          </div>
+          <div class="res-info-row">
+            <div class="res-info-icon">📞</div>
+            <div class="res-info-text">
+              <strong>Reservations</strong>
+              <span>+256 700 123 456 · +256 312 456 789</span>
+            </div>
+          </div>
+          <div class="res-info-row">
+            <div class="res-info-icon">✉️</div>
+            <div class="res-info-text">
+              <strong>Email</strong>
+              <span>reservations@royaltastekla.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-form reveal-right">
+        <h3 style="font-family:var(--ff-display);font-size:1.4rem;color:var(--gold);margin-bottom:0.3rem;">Make a Reservation</h3>
+        <p style="font-size:0.78rem;color:var(--cream-dim);margin-bottom:1.8rem;letter-spacing:0.05em;">We'll confirm within 2 hours</p>
+        <div class="form-grid" id="resForm">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fName" placeholder="Emmanuel">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lName" placeholder="Ochieng">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="rEmail" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="rPhone" placeholder="+256 700 000 000">
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="rDate">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select id="rTime">
+              <option value="">Select time</option>
+              <option>12:00 PM</option>
+              <option>12:30 PM</option>
+              <option>1:00 PM</option>
+              <option>1:30 PM</option>
+              <option>7:00 PM</option>
+              <option>7:30 PM</option>
+              <option>8:00 PM</option>
+              <option>8:30 PM</option>
+              <option>9:00 PM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <select id="rGuests">
+              <option value="">Select guests</option>
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5 Guests</option>
+              <option>6+ Guests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Occasion</label>
+            <select id="rOccasion">
+              <option value="">Select occasion</option>
+              <option>Romantic Dinner</option>
+              <option>Birthday Celebration</option>
+              <option>Anniversary</option>
+              <option>Business Dinner</option>
+              <option>Family Gathering</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Special Requests</label>
+            <textarea id="rNotes" placeholder="Dietary requirements, seating preferences, special arrangements…"></textarea>
+          </div>
+        </div>
+        <button class="btn btn-gold form-submit" onclick="submitReservation()">Confirm Reservation</button>
+        <p class="form-note">By reserving you agree to our cancellation policy. Tables held for 15 minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:clamp(2.5rem,4vw,4rem);" class="reveal">
+      <div class="eyebrow" style="justify-content:center;">Find Us</div>
+      <h2 class="display-title" style="margin-top:1rem;">Get In <em>Touch</em></h2>
+      <div class="gold-line" style="margin-inline:auto;"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-icon">📍</div>
+        <div class="contact-title">Visit Us</div>
+        <div class="contact-info">
+          Plot 18, Acacia Avenue<br>
+          Kololo Hill, Kampala<br>
+          Uganda
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-icon">📞</div>
+        <div class="contact-title">Call Us</div>
+        <div class="contact-info">
+          +256 700 123 456<br>
+          +256 312 456 789<br>
+          reservations@royaltastekla.com
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-title">Opening Hours</div>
+        <div class="contact-info">
+          Tue – Thu: 12:00 PM – 10:00 PM<br>
+          Fri – Sat: 12:00 PM – 11:30 PM<br>
+          Sunday: 1:00 PM – 10:00 PM<br>
+          Monday: Closed
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <span class="nav-logo-main">Royal Taste</span>
+        <span class="nav-logo-sub">Fine Dining · Kampala</span>
+        <p>An elevated dining experience in the heart of Kampala. Where every meal becomes a memory.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+          <a href="#" class="social-btn" aria-label="Facebook">f</a>
+          <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-btn" aria-label="TripAdvisor">✈</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#signature">Signature Dishes</a></li>
+          <li><a href="#chef">Chef's Specials</a></li>
+          <li><a href="#menu">Full Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Dining</h4>
+        <ul>
+          <li><a href="#reservation">Make a Reservation</a></li>
+          <li><a href="#">Private Dining</a></li>
+          <li><a href="#">Corporate Events</a></li>
+          <li><a href="#">Wine Cellar</a></li>
+          <li><a href="#">Gift Vouchers</a></li>
+          <li><a href="#">Catering</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <div class="hours-row"><strong>Tue – Thu</strong><span>12PM – 10PM</span></div>
+        <div class="hours-row"><strong>Fri – Sat</strong><span>12PM – 11:30PM</span></div>
+        <div class="hours-row"><strong>Sunday</strong><span>1PM – 10PM</span></div>
+        <div class="hours-row"><strong>Monday</strong><span>Closed</span></div>
+        <div style="margin-top:1.2rem;">
+          <a href="tel:+256700123456" style="font-size:0.82rem;color:var(--gold);">+256 700 123 456</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Royal Taste Restaurant<span class="gold-dot">·</span>All rights reserved</p>
+      <p>Designed with passion<span class="gold-dot">♦</span>Crafted with excellence</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── LIGHTBOX ─── -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <img id="lbImg" src="" alt="Gallery image">
+</div>
+
+<!-- ─── TOAST ─── -->
+<div class="toast" id="toast">
+  <strong>✓ Reservation Received!</strong>
+  Thank you! We'll confirm your table within 2 hours.
+</div>
+
+<script>
+/* ─── HERO ANIMATIONS ─── */
+window.addEventListener('load', () => {
+  const heroBg = document.getElementById('heroBg');
+  heroBg.classList.add('loaded');
+  setTimeout(() => document.getElementById('heroLine').classList.add('animate'), 100);
+  setTimeout(() => document.getElementById('heroEyebrow').classList.add('animate'), 300);
+  setTimeout(() => document.getElementById('heroH1').classList.add('animate'), 500);
+  setTimeout(() => document.getElementById('heroDesc').classList.add('animate'), 700);
+  setTimeout(() => document.getElementById('heroCta').classList.add('animate'), 900);
+  setTimeout(() => {
+    const badges = document.getElementById('heroBadges');
+    const hint   = document.getElementById('scrollHint');
+    if (badges) badges.classList.add('animate');
+    if (hint)   hint.classList.add('animate');
+  }, 1200);
+});
+
+/* ─── NAVBAR SCROLL ─── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+/* ─── HAMBURGER ─── */
+const hamburger   = document.getElementById('hamburger');
+const mobileMenu  = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+/* ─── MENU TABS ─── */
+document.getElementById('menuTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.menu-tab');
+  if (!btn) return;
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  const panel = document.getElementById('tab-' + btn.dataset.tab);
+  if (panel) panel.classList.add('active');
+});
+
+/* ─── SCROLL REVEAL ─── */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => revealObs.observe(el));
+
+/* ─── TESTIMONIAL SLIDER ─── */
+(function() {
+  const track  = document.getElementById('testTrack');
+  const dotsEl = document.getElementById('testDots');
+  let current  = 0;
+  let perView  = 3;
+
+  function calcPerView() {
+    if (window.innerWidth < 768) return 1;
+    if (window.innerWidth < 1024) return 2;
+    return 3;
+  }
+
+  function getCards() { return track.querySelectorAll('.test-card'); }
+  function maxIdx() { return Math.max(0, getCards().length - perView); }
+
+  function buildDots() {
+    dotsEl.innerHTML = '';
+    for (let i = 0; i <= maxIdx(); i++) {
+      const d = document.createElement('div');
+      d.className = 'test-dot' + (i === current ? ' active' : '');
+      d.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(d);
+    }
+  }
+
+  function goTo(idx) {
+    current = Math.max(0, Math.min(idx, maxIdx()));
+    const cards = getCards();
+    const gap   = parseFloat(getComputedStyle(track).gap) || 32;
+    const cardW = cards[0] ? cards[0].offsetWidth : 0;
+    track.style.transform = `translateX(-${current * (cardW + gap)}px)`;
+    dotsEl.querySelectorAll('.test-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function setup() {
+    perView = calcPerView();
+    buildDots();
+    goTo(current > maxIdx() ? maxIdx() : current);
+    // Update card flex widths
+    const gap  = parseFloat(getComputedStyle(track).gap) || 32;
+    const cards = getCards();
+    cards.forEach(c => {
+      c.style.flex = `0 0 calc((100% - ${gap * (perView - 1)}px) / ${perView})`;
+    });
+  }
+
+  document.getElementById('testPrev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('testNext').addEventListener('click', () => goTo(current + 1));
+  window.addEventListener('resize', setup, { passive: true });
+  setup();
+
+  // Auto-advance
+  setInterval(() => goTo(current < maxIdx() ? current + 1 : 0), 5000);
+})();
+
+/* ─── GALLERY LIGHTBOX ─── */
+const lightbox = document.getElementById('lightbox');
+const lbImg    = document.getElementById('lbImg');
+document.querySelectorAll('.g-item').forEach(item => {
+  item.addEventListener('click', () => {
+    lbImg.src = item.dataset.src || item.querySelector('img').src;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+/* ─── RESERVATION FORM ─── */
+function submitReservation() {
+  const fName    = document.getElementById('fName').value.trim();
+  const lName    = document.getElementById('lName').value.trim();
+  const rEmail   = document.getElementById('rEmail').value.trim();
+  const rDate    = document.getElementById('rDate').value;
+  const rTime    = document.getElementById('rTime').value;
+  const rGuests  = document.getElementById('rGuests').value;
+
+  if (!fName || !lName || !rEmail || !rDate || !rTime || !rGuests) {
+    showToast('⚠ Please fill in all required fields.', false);
+    return;
+  }
+  if (!/\S+@\S+\.\S+/.test(rEmail)) {
+    showToast('⚠ Please enter a valid email address.', false);
+    return;
+  }
+
+  showToast('✓ Reservation Received!', true);
+
+  // Clear form
+  ['fName','lName','rEmail','rPhone','rDate','rTime','rGuests','rOccasion','rNotes']
+    .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+}
+
+function showToast(msg, success) {
+  const toast = document.getElementById('toast');
+  toast.innerHTML = success
+    ? `<strong>✓ Reservation Received!</strong>Thank you! We'll confirm your table within 2 hours.`
+    : `<strong>${msg}</strong>`;
+  toast.style.borderColor = success ? 'var(--gold)' : '#e55';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+/* ─── SMOOTH PARALLAX HERO ─── */
+window.addEventListener('scroll', () => {
+  const heroBg = document.getElementById('heroBg');
+  if (!heroBg) return;
+  const scrolled = window.scrollY;
+  if (scrolled < window.innerHeight) {
+    heroBg.style.transform = `scale(1) translateY(${scrolled * 0.3}px)`;
+  }
+}, { passive: true });
+
+/* ─── SET MIN DATE ON RESERVATION ─── */
+const dateInput = document.getElementById('rDate');
+if (dateInput) {
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+}
+</script>
+</body>
+</html>
